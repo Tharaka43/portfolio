@@ -208,7 +208,7 @@ export const products: Product[] = [
         caption: "1-Click learning modules: Hangul alphabet, official textbooks, 100 UBT papers, and color blindness assessment"
       }
     ],
-    liveUrl: "https://koreanguru.colomboads.com/",
+    liveUrl: "http://koreanguru.colomboads.com/",
     demoAvailable: true,
     featured: true
   },
