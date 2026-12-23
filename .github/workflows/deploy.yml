@@ -27,20 +27,34 @@ jobs:
       - name: 🏗️ Build Next.js Static Export
         run: npm run build
 
-      - name: 🚀 Sync Files to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: public_html/
-          local-dir: ./out/
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            private-media-vault/files/**
-            private-media-vault/tmp/**
-            private-media-vault/manifest.json
-            private-media-vault/ratelimit.json
+      - name: 🔧 Install LFTP
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: 🚀 Sync Files to Hostinger via LFTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          set ftp:ssl-allow true
+          set ftp:ssl-force false
+          set ssl:verify-certificate false
+          set net:timeout 30
+          set net:max-retries 5
+          set net:reconnect-interval-base 5
+          set ftp:passive-mode true
+          mirror --reverse \
+                 --delete \
+                 --verbose \
+                 --parallel=4 \
+                 --exclude-glob .git* \
+                 --exclude-glob .ftp-deploy-sync-state.json \
+                 --exclude ^private-media-vault/files/ \
+                 --exclude ^private-media-vault/tmp/ \
+                 --exclude ^private-media-vault/manifest\.json$ \
+                 --exclude ^private-media-vault/ratelimit\.json$ \
+                 --exclude ^\.well-known/ \
+                 ./out/ public_html/
+          bye
+          EOF
