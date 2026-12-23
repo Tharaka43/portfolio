@@ -55,6 +55,6 @@ jobs:
                  --exclude ^private-media-vault/manifest\.json$ \
                  --exclude ^private-media-vault/ratelimit\.json$ \
                  --exclude ^\.well-known/ \
-                 ./out/ public_html/
+                 ./out/ .
           bye
           EOF
