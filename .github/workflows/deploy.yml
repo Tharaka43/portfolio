@@ -36,3 +36,11 @@ jobs:
           server-dir: public_html/
           local-dir: ./out/
           dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            private-media-vault/files/**
+            private-media-vault/tmp/**
+            private-media-vault/manifest.json
+            private-media-vault/ratelimit.json

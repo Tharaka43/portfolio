@@ -7,6 +7,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: [
+        "/imalsha-drop/",
+        "/media-vault/",
+        "/api/",
+        "/private-media-vault/",
+      ],
     },
     sitemap: "https://pathmadewa.dev/sitemap.xml",
   };
